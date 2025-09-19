@@ -1,0 +1,5 @@
+I have this broken pricing card layout. Please:
+1. Fix the layout issues (responsive, no float, fix button alignment).
+2. Refactor into a reusable component with props: Card(title, price, features, buttonText).
+3. Make sure it uses flexbox/grid for alignment.
+4. Add simple hover effects for button and card.

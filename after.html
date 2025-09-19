@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pricing Card Component</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      padding: 20px;
+      flex-wrap: wrap;
+    }
+    .card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      padding: 20px;
+      width: 280px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+    }
+    .price {
+      font-size: 32px;
+      font-weight: bold;
+      margin: 10px 0;
+    }
+    .features {
+      padding: 0;
+      margin: 10px 0;
+    }
+    .features li {
+      list-style: none;
+      margin: 5px 0;
+    }
+    button {
+      background: #007bff;
+      color: white;
+      border: none;
+      padding: 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="app"></div>
+
+  <script>
+    function createCard({title, price, features, buttonText}) {
+      const card = document.createElement("div");
+      card.className = "card";
+
+      const titleEl = document.createElement("h2");
+      titleEl.textContent = title;
+
+      const priceEl = document.createElement("div");
+      priceEl.className = "price";
+      priceEl.textContent = price;
+
+      const featureList = document.createElement("ul");
+      featureList.className = "features";
+      features.forEach(f => {
+        const li = document.createElement("li");
+        li.textContent = f;
+        featureList.appendChild(li);
+      });
+
+      const button = document.createElement("button");
+      button.textContent = buttonText;
+      button.addEventListener("click", () => alert(`${title} selected`));
+
+      card.appendChild(titleEl);
+      card.appendChild(priceEl);
+      card.appendChild(featureList);
+      card.appendChild(button);
+
+      return card;
+    }
+
+    const app = document.getElementById("app");
+
+    const cards = [
+      { title: "Basic", price: "$9", features: ["1 User", "5GB Storage"], buttonText: "Buy Now" },
+      { title: "Pro", price: "$29", features: ["5 Users", "50GB Storage"], buttonText: "Get Started" },
+      { title: "Enterprise", price: "$99", features: ["Unlimited Users", "500GB Storage"], buttonText: "Contact Us" }
+    ];
+
+    cards.forEach(c => app.appendChild(createCard(c)));
+  </script>
+</body>
+</html>
